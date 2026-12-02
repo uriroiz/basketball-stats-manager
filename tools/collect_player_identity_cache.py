@@ -1,4 +1,5 @@
-"""Refresh only explicit official player identities from the three league summaries."""
+"""Refresh explicit player identities from official league summaries."""
+import argparse
 import json
 import time
 import urllib.request
@@ -11,6 +12,7 @@ SOURCES = [
     'https://ibasketball.co.il/league/2023-2-%d7%9c%d7%90%d7%95%d7%9e%d7%99%d7%aa/',
     'https://ibasketball.co.il/league/2024-2-%d7%9c%d7%90%d7%95%d7%9e%d7%99%d7%aa/',
     'https://ibasketball.co.il/league/2025-2/',
+    'https://ibasketball.co.il/league/2026-2/',
 ]
 
 
@@ -50,9 +52,12 @@ class OfficialNames(HTMLParser):
             self.tables.pop()
 
 
-def collect():
-    players = {}
-    for source in SOURCES:
+def collect(sources=SOURCES):
+    output = Path(__file__).resolve().parent.parent / 'data' / 'ibba-player-identities.json'
+    # A player can gain a profile URL that no longer exposes the numeric post ID.
+    existing = json.loads(output.read_text(encoding='utf-8'))['players'] if output.exists() else []
+    players = {record['id']: record for record in existing}
+    for source in sources:
         request = urllib.request.Request(source, headers={
             'Accept': 'text/html', 'User-Agent': 'Basketball-Stats-Manager/2.3.5',
         })
@@ -71,7 +76,6 @@ def collect():
             players[player_id] = dict(id=player_id, name=name, link=f'https://ibasketball.co.il/?p={player_id}',
                                       verifiedAt=verified_at, sourceUrl=source)
         print(f'{source}: {len(set(player_id for player_id, _ in parser.records))} verified identities')
-    output = Path(__file__).resolve().parent.parent / 'data' / 'ibba-player-identities.json'
     output.parent.mkdir(exist_ok=True)
     data = dict(schemaVersion=1, generatedAt=datetime.now(timezone.utc).isoformat(),
                 players=[players[key] for key in sorted(players)])
@@ -80,4 +84,7 @@ def collect():
 
 
 if __name__ == '__main__':
-    collect()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--source', choices=SOURCES, help='Refresh one league summary')
+    args = cli.parse_args()
+    collect([args.source] if args.source else SOURCES)

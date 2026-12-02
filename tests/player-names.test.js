@@ -108,7 +108,7 @@ test('verified snapshot rejects invalid identities, dates, post links and non-se
     { ...snapshotRecord(10), link: 'https://user:pass@ibasketball.co.il/?p=10' },
     { ...snapshotRecord(11), link: 'https://ibasketball.co.il:8080/?p=11' },
     { ...snapshotRecord(12), link: 'https://ibasketball.co.il/league/?p=12' },
-    { ...snapshotRecord(13), sourceUrl: 'https://ibasketball.co.il/league/2026-2/' },
+    { ...snapshotRecord(13), sourceUrl: 'https://ibasketball.co.il/league/2027-2/' },
     { ...snapshotRecord(14), sourceUrl: 'https://example.com/league/2025-2/' },
     { ...snapshotRecord(15), link: 'https://ibasketball.co.il/?p=15&other=1' },
     { ...snapshotRecord(16), sourceUrl: 'https://ibasketball.co.il/league/2023-2-%d7%9c%d7%90%d7%95%d7%9e%d7%99%d7%aa/' },
@@ -120,6 +120,28 @@ test('verified snapshot rejects invalid identities, dates, post links and non-se
   assert.strictEqual(f.loader.getPlayerName(16), 'Verified 16');
   assert.strictEqual(f.loader.getPlayerName(17), 'Verified 17');
   assert.strictEqual(f.loader.sourceState, 'partial');
+});
+
+test('resolves the five official 2026-27 league IDs when live sources are unavailable', async () => {
+  const expectedNames = new Map([
+    [304112, 'ליאור הרשקו'],
+    [1573200, 'ג׳יילן פייג׳'],
+    [1559042, "סת' לידיי"],
+    [1535055, 'קמריון גאמל וויליאמס'],
+    [1501286, 'אוקאנו קינגסלי']
+  ]);
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'ibba-player-identities.json'), 'utf8'));
+  const f = fixture({
+    now: Date.now(),
+    snapshotImpl: async () => response(data),
+    searchImpl: async () => response([]),
+    fetchImpl: async url => failedResponse(targetURL(url).includes('/league/') ? 403 : 401)
+  });
+  await f.loader.loadReferencedPlayers(games(...expectedNames.keys()));
+  for (const [id, name] of expectedNames) {
+    assert.strictEqual(f.loader.getPlayerName(id), name, `Official IBBA ID ${id} should display its verified name`);
+    assert.strictEqual(f.loader.getPlayerTeam(id), null);
+  }
 });
 
 test('invalid snapshot envelopes leave live identity resolution available', async () => {

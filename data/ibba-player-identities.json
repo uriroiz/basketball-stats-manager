@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-13T16:44:06.597892+00:00",
+  "generatedAt": "2026-12-02T13:32:54.262780+00:00",
   "players": [
     {
       "id": 173864,
@@ -99,6 +99,13 @@
       "link": "https://ibasketball.co.il/?p=291122",
       "verifiedAt": 1791909846596,
       "sourceUrl": "https://ibasketball.co.il/league/2025-2/"
+    },
+    {
+      "id": 304112,
+      "name": "ליאור הרשקו",
+      "link": "https://ibasketball.co.il/?p=304112",
+      "verifiedAt": 1796218374262,
+      "sourceUrl": "https://ibasketball.co.il/league/2026-2/"
     },
     {
       "id": 585304,
@@ -281,6 +288,34 @@
       "link": "https://ibasketball.co.il/?p=1329515",
       "verifiedAt": 1791909846596,
       "sourceUrl": "https://ibasketball.co.il/league/2025-2/"
+    },
+    {
+      "id": 1501286,
+      "name": "אוקאנו קינגסלי",
+      "link": "https://ibasketball.co.il/?p=1501286",
+      "verifiedAt": 1796218374262,
+      "sourceUrl": "https://ibasketball.co.il/league/2026-2/"
+    },
+    {
+      "id": 1535055,
+      "name": "קמריון גאמל וויליאמס",
+      "link": "https://ibasketball.co.il/?p=1535055",
+      "verifiedAt": 1796218374262,
+      "sourceUrl": "https://ibasketball.co.il/league/2026-2/"
+    },
+    {
+      "id": 1559042,
+      "name": "סת' לידיי",
+      "link": "https://ibasketball.co.il/?p=1559042",
+      "verifiedAt": 1796218374262,
+      "sourceUrl": "https://ibasketball.co.il/league/2026-2/"
+    },
+    {
+      "id": 1573200,
+      "name": "ג׳יילן פייג׳",
+      "link": "https://ibasketball.co.il/?p=1573200",
+      "verifiedAt": 1796218374262,
+      "sourceUrl": "https://ibasketball.co.il/league/2026-2/"
     }
   ]
 }

@@ -8,7 +8,7 @@ for(const player of data.players) {
   assert(Number.isSafeInteger(player.id)&&player.id>0);assert(!ids.has(player.id),'one verified record per official ID');ids.add(player.id);
   assert(player.name.trim());assert(player.verifiedAt>0&&player.verifiedAt<=Date.now());
   const link=new URL(player.link);assert.equal(link.hostname,'ibasketball.co.il');assert.equal(link.protocol,'https:');assert.equal(link.searchParams.get('p'),String(player.id));
-  assert(/^https:\/\/ibasketball\.co\.il\/league\/(202[34]-2-%d7%9c%d7%90%d7%95%d7%9e%d7%99%d7%aa|2025-2)\/$/.test(player.sourceUrl));
+  assert(/^https:\/\/ibasketball\.co\.il\/league\/(202[34]-2-%d7%9c%d7%90%d7%95%d7%9e%d7%99%d7%aa|202[56]-2)\/$/.test(player.sourceUrl));
   assert.deepEqual(Object.keys(player).sort(),['id','link','name','sourceUrl','verifiedAt'],'snapshot contains identities only, without seasonal membership or statistics');
 }
 for(const id of [906516,609338,1012625,1004839,1033288,930957,1033758,1038270,255521,585304,240275,1007379,283240,273871,1037891,175232,173864,836809,267720,832079,

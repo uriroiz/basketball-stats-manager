@@ -605,7 +605,7 @@ class IBBAPlayerNames {
       const request = { controller, timer: setTimeout(() => controller.abort(), 5000) };
       this._requests.add(request);
       try {
-        const response = await fetch('/data/ibba-player-identities.json?v=2.3.5', { signal: controller.signal });
+        const response = await fetch('/data/ibba-player-identities.json?v=2.3.9', { signal: controller.signal });
         if (controller.signal.aborted || !this._isCurrent(operation)) return;
         if (!response.ok || Number(response.headers?.get('Content-Length')) > 5 * 1024 * 1024) throw new Error('Verified names unavailable');
         data = await response.json();
@@ -626,7 +626,7 @@ class IBBAPlayerNames {
     }
     if (!data || !this._isCurrent(operation)) return;
     const requested = new Set(operation.ids);
-    const sources = new Set(['2023-24', '2024-25', '2025-26'].map(key => window.IBBASeasons?.getSeason(key)?.playersPageUrl).filter(Boolean));
+    const sources = new Set(window.IBBASeasons?.seasons.map(season => season.playersPageUrl));
     let changed = false;
     for (const record of data.players) {
       if (!Number.isSafeInteger(record?.id) || record.id <= 0 || !requested.has(String(record.id)) || !sources.has(record.sourceUrl)
